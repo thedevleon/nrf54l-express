@@ -79,7 +79,9 @@ static atomic_t is_demo_running = ATOMIC_INIT(0);
 static volatile uint32_t stage = 0;
 
 // \x00\x59 is Nordic Semiconductor company ID
-#if defined(CONFIG_BOARD_NRF54L15DK_NRF54L15_CPUAPP) || defined(CONFIG_BOARD_NRF54L15DK_NRF54L10_CPUAPP) || defined(CONFIG_BOARD_NRF54L15DK_NRF54L05_CPUAPP)
+#if defined(CONFIG_BOARD_NRF54LM20DK_NRF54LM20A_CPUAPP)
+static const uint8_t conn_adv_manuf_data[] = "\x00\x59h3110w-nrf54lm20";
+#elif defined(CONFIG_BOARD_NRF54L15DK_NRF54L15_CPUAPP) || defined(CONFIG_BOARD_NRF54L15DK_NRF54L10_CPUAPP) || defined(CONFIG_BOARD_NRF54L15DK_NRF54L05_CPUAPP)
 static const uint8_t conn_adv_manuf_data[] = "\x00\x59h3110w-nrf54l15";
 #elif defined(CONFIG_BOARD_NRF52840DK_NRF52840)
 static const uint8_t conn_adv_manuf_data[] = "\x00\x59h3110w-nrf52840";
